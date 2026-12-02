@@ -1,58 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Hans Donuts
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website UMKM Hans Donuts ("sweet & spicy donuts") untuk menampilkan menu donat dan menerima pesanan lewat WhatsApp. Dibuat dengan Laravel sebagai Tugas Pengganti UTS.
 
-## About Laravel
+## Deskripsi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Hans Donuts adalah usaha donat kecil yang selama ini menampilkan menu lewat flyer dan menerima pesanan secara manual. Aplikasi ini menjadi media informasi sekaligus alat pemesanan: pengunjung bisa melihat menu, memasukkannya ke keranjang, lalu diarahkan ke WhatsApp owner dengan pesan pesanan yang sudah terisi. Owner mengelola menu dan stok sendiri lewat halaman admin.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Pengunjung (tanpa login)**
+- Melihat menu donat per kategori beserta harga dan stok
+- Keranjang belanja (tambah, ubah jumlah, hapus)
+- Checkout dengan validasi, lalu diarahkan ke WhatsApp owner
 
-## Learning Laravel
+**Owner (wajib login)**
+- Login / authentication
+- CRUD Kategori
+- CRUD Menu (tambah menu baru, edit, hapus, upload foto, ubah stok)
+- Melihat pesanan masuk, mengubah status, dan menghapus pesanan
+- Dashboard ringkasan dan peringatan stok menipis
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Laravel 13 (PHP 8.3)
+- Database SQLite
+- Blade Template
+- Bootstrap 5
+- Laravel UI (authentication)
+- Eloquent ORM
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Struktur Database
 
-## Agentic Development
+| Tabel | Keterangan |
+|---|---|
+| `users` | Akun owner |
+| `categories` | Kategori menu |
+| `menus` | Daftar menu (relasi ke `categories`) |
+| `orders` | Pesanan pelanggan |
+| `order_items` | Item dalam pesanan (relasi ke `orders` dan `menus`) |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Cara Menjalankan
+
+Prasyarat: PHP 8.3 atau lebih baru, Composer, Node.js dan npm, serta Git.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/zacky755/hansdonut.git
+cd hansdonut
+composer install
+copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka file `.env`, lalu isi nomor WhatsApp owner (format 62, tanpa 0 di depan):
 
-## Contributing
+```
+OWNER_WHATSAPP=6281234567890
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Lanjutkan:
 
-## Code of Conduct
+```bash
+php artisan migrate --seed
+php artisan storage:link
+npm install
+npm run build
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Jika Laravel menanyakan pembuatan file database SQLite saat `migrate`, jawab `yes`.
 
-## Security Vulnerabilities
+Buka `http://127.0.0.1:8000`. Halaman login owner ada di `/login`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Akun Owner (dari seeder)
 
-## License
+- Email: `owner@hansdonut.test`
+- Password: `password123`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Ganti password ini jika aplikasi dipakai sungguhan.
+
+## Anggota Kelompok
+
+| Nama | NIM | Kelas |
+|---|---|---|
+| [Nama anggota 1] | [NIM] | [Kelas] |
+| [Nama anggota 2] | [NIM] | [Kelas] |
