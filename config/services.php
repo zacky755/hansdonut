@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'whatsapp' => [
+        'owner' => env('OWNER_WHATSAPP', '6285189950375'),
+    ],
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
@@ -20,9 +23,5 @@ return [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
-    ],
-    'whatsapp' => [
-    '   owner' => env('OWNER_WHATSAPP'),
-    ],
-
+    ],   
 ];
