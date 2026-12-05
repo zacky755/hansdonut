@@ -4,12 +4,12 @@ Website UMKM Hans Donuts ("sweet & spicy donuts") untuk menampilkan menu donat d
 
 ## Deskripsi
 
-Hans Donuts adalah usaha donat kecil yang selama ini menampilkan menu lewat flyer dan menerima pesanan secara manual. Aplikasi ini menjadi media informasi sekaligus alat pemesanan: pengunjung bisa melihat menu, memasukkannya ke keranjang, lalu diarahkan ke WhatsApp owner dengan pesan pesanan yang sudah terisi. Owner mengelola menu dan stok sendiri lewat halaman admin.
+Aplikasi ini menjadi media informasi sekaligus alat pemesanan: pengunjung melihat menu, memasukkannya ke keranjang, lalu diarahkan ke WhatsApp owner dengan pesan pesanan yang sudah terisi. Owner mengelola kategori, menu, stok, dan pesanan lewat halaman admin.
 
 ## Fitur Utama
 
 **Pengunjung (tanpa login)**
-- Melihat menu donat per kategori beserta harga dan stok
+- Melihat menu per kategori beserta harga dan stok
 - Keranjang belanja (tambah, ubah jumlah, hapus)
 - Checkout dengan validasi, lalu diarahkan ke WhatsApp owner
 
@@ -17,15 +17,15 @@ Hans Donuts adalah usaha donat kecil yang selama ini menampilkan menu lewat flye
 - Login / authentication
 - CRUD Kategori
 - CRUD Menu (tambah menu baru, edit, hapus, upload foto, ubah stok)
-- Melihat pesanan masuk, mengubah status, dan menghapus pesanan
+- Kelola pesanan masuk (lihat detail, ubah status, hapus)
 - Dashboard ringkasan dan peringatan stok menipis
 
 ## Teknologi
 
 - Laravel 13 (PHP 8.3)
-- Database SQLite
+- SQLite
 - Blade Template
-- Bootstrap 5
+- Bootstrap 5 dan Bootstrap Icons
 - Laravel UI (authentication)
 - Eloquent ORM
 
@@ -37,7 +37,7 @@ Hans Donuts adalah usaha donat kecil yang selama ini menampilkan menu lewat flye
 | `categories` | Kategori menu |
 | `menus` | Daftar menu (relasi ke `categories`) |
 | `orders` | Pesanan pelanggan |
-| `order_items` | Item dalam pesanan (relasi ke `orders` dan `menus`) |
+| `order_items` | Item pesanan (relasi ke `orders` dan `menus`) |
 
 ## Cara Menjalankan
 
@@ -51,7 +51,7 @@ copy .env.example .env
 php artisan key:generate
 ```
 
-Buka file `.env`, lalu isi nomor WhatsApp owner (format 62, tanpa 0 di depan):
+Buka `.env`, lalu isi nomor WhatsApp owner (format 62, tanpa 0 di depan):
 
 ```
 OWNER_WHATSAPP=6281234567890
@@ -67,16 +67,12 @@ npm run build
 php artisan serve
 ```
 
-Jika Laravel menanyakan pembuatan file database SQLite saat `migrate`, jawab `yes`.
-
-Buka `http://127.0.0.1:8000`. Halaman login owner ada di `/login`.
+Jika Laravel menanyakan pembuatan file database SQLite saat `migrate`, jawab `yes`. Buka `http://127.0.0.1:8000`. Halaman login owner ada di `/login`.
 
 ### Akun Owner (dari seeder)
 
 - Email: `owner@hansdonut.test`
 - Password: `password123`
-
-Ganti password ini jika aplikasi dipakai sungguhan.
 
 ## Anggota Kelompok
 
