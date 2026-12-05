@@ -82,5 +82,4 @@ Ganti password ini jika aplikasi dipakai sungguhan.
 
 | Nama | NIM | Kelas |
 |---|---|---|
-| [Nama anggota 1] | [NIM] | [Kelas] |
-| [Nama anggota 2] | [NIM] | [Kelas] |
+| [Moch Zacky Nur Wahid] | [10124375] | [IF 12] |
